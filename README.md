@@ -1,16 +1,20 @@
-# [Product Name]
+# GOURAY Configuration Management System
+
+Also presented in Chinese as `构瑞构型管理系统` or `构瑞配置管理系统`.
 
 A workflow-driven configuration and change management platform for complex engineering teams.
 
-> Visual placeholder: add a product overview image, architecture diagram, or primary UI screenshot here.
+![GOURAY Logo](./docs/logo/logo.png)
+
+> Screenshot placeholder 1: add a product homepage or system overview screenshot here.
 
 ## Overview
 
-[Product Name] uses project and process management as the control backbone for engineering execution. It brings requirements, issues, change requests, repository control, and delivery activities into one governed workflow.
+GOURAY Configuration Management System uses project and process management as the control backbone for engineering execution. It brings requirements, issues, change requests, repository control, and delivery activities into one governed workflow.
 
 The platform supports tiered control over different repository types such as development repositories and controlled repositories, helping teams enforce clear rules for access, review, approval, and release.
 
-For organizations that need to handle PR / CR / PCR and similar engineering workflows, [Product Name] provides a structured path from submission and assessment to execution, verification, closure, and audit.
+For organizations that need to handle PR / CR / PCR and similar engineering workflows, GOURAY provides a structured path from submission and assessment to execution, verification, closure, and audit.
 
 ## What It Solves
 
@@ -34,6 +38,8 @@ For organizations that need to handle PR / CR / PCR and similar engineering work
 - Apply different permissions by role, stage, and object type
 - Move content from development state to controlled state through governed review and approval
 
+> Screenshot placeholder 2: add a repository governance screenshot or a development-to-controlled repository flow diagram here.
+
 ### 3. Requirements and Change Control
 
 - Manage the full lifecycle of requirements from submission to review, change, and closure
@@ -46,11 +52,15 @@ For organizations that need to handle PR / CR / PCR and similar engineering work
 - Support submission, analysis, approval, execution, verification, and closure
 - Keep status history and process records visible throughout the lifecycle
 
+> Screenshot placeholder 3: add a PR / CR / PCR workflow screenshot or lifecycle diagram here.
+
 ### 5. Traceability and Audit Readiness
 
 - Link requirements, issues, changes, versions, and repository content
 - Preserve approval history, operation logs, status transitions, and key records
 - Support quality management, process audits, and compliance-oriented reporting
+
+> Screenshot placeholder 4: add a traceability map, report dashboard, or audit view screenshot here.
 
 ## Typical Use Cases
 
@@ -67,6 +77,12 @@ For organizations that need to handle PR / CR / PCR and similar engineering work
 4. Execute development and verification
 5. Approve and move the result into a controlled repository or release stage
 6. Keep the full record for future traceability and audit
+
+## Industry References
+
+- Luoyang Institute of Electro-Optical Equipment, AVIC (Institute 613)
+- China National Radio and Electronics Research Institute (Institute 615)
+- Highlander Digital Technology Co., Ltd. (`Hollyland`/`Hua Li Chuang Tong`, pending your preferred English naming)
 
 ## Value
 
@@ -86,21 +102,16 @@ Recommended visuals to add later:
 - End-to-end traceability map
 - Key UI screenshots
 
+## Contact
+
+- Email: [dsy@qiya.tech](mailto:dsy@qiya.tech)
+
 ## Notes
 
-This page is a public-facing draft. Replace the placeholders with your actual information:
+This page is ready as a public-facing baseline. You can further add:
 
-- `[Product Name]`
-- Product logo
-- Real screenshots
-- Deployment model
-- Contact information
-- Industry examples
-
-If you want this page to feel more like a product website, add:
-
-- Industry background
-- Customer pain points
-- Differentiators
-- Customer cases
-- Delivery and implementation approach
+- More detailed customer stories
+- Deployment model and environment description
+- Feature screenshots
+- Architecture and process diagrams
+- Implementation outcomes and measurable benefits

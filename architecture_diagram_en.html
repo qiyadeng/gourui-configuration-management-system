@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOURAY Configuration Management System Overall Architecture</title>
+    <style>
+        :root {
+            --bg-canvas: #ffffff;
+            --bg-page: #f0f2f5;
+            --primary: #1d4ed8;
+            --secondary: #3b82f6;
+            --accent: #2563eb;
+            --neutral: #64748b;
+            --success: #10b981;
+            --border: #cbd5e1;
+            --layer-bg: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg-page); font-family: var(--font); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+
+        .canvas {
+            width: 1280px;
+            height: 720px;
+            background: var(--bg-canvas);
+            padding: 30px 40px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Header Section */
+        header { text-align: center; margin-bottom: 25px; }
+        h1 { color: var(--primary); font-size: 28px; font-weight: 800; margin-bottom: 4px; letter-spacing: 0.5px; }
+        .subtitle { color: var(--text-muted); font-size: 15px; font-weight: 500; }
+
+        .content { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 15px; 
+            position: relative; 
+            padding-right: 60px; /* Space for right belt */
+        }
+
+        /* Generic Layer Styles */
+        .layer {
+            border: 1.5px solid var(--border);
+            border-radius: 4px;
+            padding: 10px;
+            background: var(--layer-bg);
+            position: relative;
+            display: flex;
+            flex-direction: row; /* Use row to place label and grid side-by-side */
+            align-items: stretch;
+            gap: 15px;
+        }
+
+        .layer-label {
+            width: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--primary);
+            writing-mode: vertical-rl;
+            text-align: center;
+            border-right: 1px solid var(--border);
+            padding-right: 15px;
+            margin-right: 5px;
+            letter-spacing: 2px;
+            background: rgba(29, 78, 216, 0.03); /* Subtle tint */
+        }
+
+        /* Box / Module Styles */
+        .module-grid { display: grid; gap: 10px; flex: 1; min-width: 0; }
+        .module {
+            background: var(--white);
+            border: 1px solid #94a3b8;
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        /* Layer Specifics */
+        .l1-roles { background: transparent; border: none; padding-left: 55px; } /* Manual offset to align with grid below */
+        .roles-flex { flex: 1; display: flex; justify-content: space-around; }
+        .role { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .role-icon { 
+            width: 32px; height: 32px; background: var(--primary); border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center;
+        }
+        .role-icon svg { width: 18px; height: 18px; fill: white; }
+        .role span { font-size: 13px; font-weight: 700; color: var(--text-main); }
+
+        .l2-business { background: #eff6ff; border-color: #bfdbfe; }
+        .business-grid { grid-template-columns: repeat(6, 1fr); gap: 12px; }
+        .module-main { border: 2px solid var(--primary); color: var(--primary); background: #f0f7ff; grid-column: span 2; }
+
+        .l3-platform { background: var(--white); border-style: dashed; }
+        .platform-grid { grid-template-columns: repeat(7, 1fr); padding: 5px; }
+        .module-sm { font-size: 11px; min-height: 40px; background: #f8fafc; border-color: #cbd5e1; }
+
+        .l4-storage { background: #fff; border-width: 2px; }
+        .storage-group { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex: 1; min-width: 0; }
+        .repo { width: 110px; height: 60px; border: 2px solid var(--primary); font-weight: 800; background: #fff; }
+        .flow-arrow { font-size: 20px; color: var(--secondary); font-weight: bold; }
+        .config-items { display: flex; gap: 10px; flex: 1; justify-content: flex-end; border-left: 1px solid #e2e8f0; padding-left: 15px; }
+        .config-item { border: 1px solid #64748b; font-size: 11px; height: 50px; flex: 1; max-width: 105px; background: #f1f5f9; }
+        .delivery { border-color: var(--success); color: var(--success); font-weight: bold; }
+
+        .l5-infra { background: #f1f5f9; border-color: #e2e8f0; }
+        .infra-grid { grid-template-columns: repeat(6, 1fr); }
+        .module-infra { border: none; background: #e2e8f0; font-size: 10px; color: #475569; min-height: 36px; line-height: 1.2; }
+
+        /* Specific support belts - Traceability & Audit */
+        .support-belt {
+            position: absolute;
+            right: 0px;
+            top: 15%;
+            height: 75%;
+            width: 40px;
+            writing-mode: vertical-rl;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            border: 2px dashed var(--secondary);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--secondary);
+            letter-spacing: 2px;
+            text-align: center;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+        
+        .support-belt::before {
+            content: "◀";
+            position: absolute;
+            left: -12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary);
+            font-size: 16px;
+        }
+
+        /* SVG Connectors */
+        .connectors {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .footer {
+            margin-top: 15px; text-align: right; font-size: 11px; color: #94a3b8; font-style: italic;
+        }
+
+        /* Visual drive indicators (Arrows) */
+        .drive-box {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas">
+        <header>
+            <h1>GOURAY Configuration Management System Overall Architecture</h1>
+            <p class="subtitle">Integrated Platform for R&D Process, Change Control, and Controlled Library Management</p>
+        </header>
+
+        <div class="content">
+            <!-- Support Belt -->
+            <div class="support-belt">Traceability & Audit Log Support</div>
+
+            <!-- Layer 1: Roles -->
+            <div class="layer l1-roles">
+                <div class="roles-flex">
+                    <div class="role"><div class="role-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div><span>Project Manager</span></div>
+                    <div class="role"><div class="role-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div><span>Config Manager</span></div>
+                    <div class="role"><div class="role-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div><span>Developer</span></div>
+                    <div class="role"><div class="role-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div><span>Tester</span></div>
+                    <div class="role"><div class="role-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div><span>Quality Manager</span></div>
+                    <div class="role"><div class="role-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08s5.97 1.09 6 3.08c-1.29 1.94-3.5 3.22-6 3.22z"/></svg></div><span>Approver</span></div>
+                </div>
+            </div>
+
+            <!-- Layer 2: Business -->
+            <div class="layer l2-business">
+                <div class="layer-label">Business Management</div>
+                <div class="module-grid business-grid">
+                    <div class="module">Requirements Management</div>
+                    <div class="module">Issue Management</div>
+                    <div class="module">Change Management</div>
+                    <div class="module">PR / CR Workflow</div>
+                    <div class="module">Peer Review</div>
+                    <div class="module">Baseline Release Flow</div>
+                    <div class="module module-main">Project Process Management</div>
+                    <div class="module">Permission & Approval</div>
+                    <div class="module">Baseline & Versioning</div>
+                    <div class="module">Data Ingestion Flow</div>
+                    <div class="module">Analysis & Reports</div>
+                </div>
+            </div>
+
+            <!-- Layer 3: Platform -->
+            <div class="layer l3-platform">
+                <div class="layer-label">Platform Capabilities</div>
+                <div class="module-grid" style="grid-template-columns: repeat(7, 1fr); padding: 5px;">
+                    <div class="module module-sm">Workflow Engine</div>
+                    <div class="module module-sm">Rules & Status Control</div>
+                    <div class="module module-sm">Traceability Mgmt</div>
+                    <div class="module module-sm">Audit Log</div>
+                    <div class="module module-sm">Notifications</div>
+                    <div class="module module-sm">Org & Roles</div>
+                    <div class="module module-sm">Docs & Attachments</div>
+                </div>
+            </div>
+
+            <!-- Layer 4: Storage -->
+            <div class="layer l4-storage">
+                <div class="layer-label">Libraries & Control</div>
+                <div class="storage-group">
+                    <div class="module repo">Dev Repo</div>
+                    <div class="flow-arrow">────▶</div>
+                    <div class="module repo" style="background: #f8fafc;">Controlled Repo</div>
+                    <div class="flow-arrow">────▶</div>
+                    <div class="module repo">Release Repo</div>
+                    <div class="config-items">
+                        <div class="module config-item">Config Item (CI)</div>
+                        <div class="module config-item">Tech Doc Baseline</div>
+                        <div class="module config-item">Product Baseline (PB)</div>
+                        <div class="module config-item">Compliance Source</div>
+                        <div class="module config-item delivery">Delivery Package (DP)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Layer 5: Infra -->
+            <div class="layer l5-infra">
+                <div class="layer-label">Infrastructure</div>
+                <div class="module-grid infra-grid">
+                    <div class="module module-infra">Database (MySQL/PostgreSQL)</div>
+                    <div class="module module-infra">File Storage (S3/NAS/Local)</div>
+                    <div class="module module-infra">Identity (SSO/LDAP)</div>
+                    <div class="module module-infra">Email & Messaging</div>
+                    <div class="module module-infra">3rd-party Interfaces</div>
+                    <div class="module module-infra">Git / SVN Integration</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">Process-Driven R&D, Rule-Governed Controlled Delivery</div>
+    </div>
+</body>
+</html>

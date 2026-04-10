@@ -2,66 +2,55 @@
 
 Also presented in Chinese as `构瑞构型管理系统` or `构瑞配置管理系统`.
 
-A workflow-driven configuration and change management platform for complex engineering teams.
+A workflow-driven configuration and change management platform for aviation and complex engineering programs.
 
+## Overall Architecture
 
-![System Overview](./docs/images/screenshots/system-overview.png)
+![Overall Architecture](./docs/images/architecture_diagram_en.png)
 
 ## Overview
 
-GOURAY Configuration Management System uses project and process management as the control backbone for engineering execution. It brings requirements, issues, change requests, repository control, and delivery activities into one governed workflow.
+In aviation and complex engineering programs, the real challenge is rarely the absence of tools. The harder problem is keeping requirements, issues, changes, baselines, controlled materials, and delivery status consistent over time, across teams, and through long-running development cycles. GOURAY Configuration Management System is designed around that problem.
 
-The platform supports tiered control over different repository types such as development repositories and controlled repositories, helping teams enforce clear rules for access, review, approval, and release.
+It uses project management and process control as the backbone, bringing requirements, issues, change requests, development activities, controlled materials, and repository governance into one governed flow. The goal is not just to digitize forms, but to make technical status understandable, change actions bounded, responsibilities visible, and results traceable.
 
-Compared with heavyweight enterprise platforms that are expensive to license and difficult to roll out broadly, GOURAY is designed to be lightweight and practical, so teams can adopt it in real working environments with lower rollout friction. It has already been proven in teams with more than 500 collaborators, while still remaining usable for teams of 20 people or even smaller groups.
+Compared with heavyweight enterprise platforms that are expensive to license and difficult to roll out broadly, GOURAY is designed to be lightweight and practical. It can be introduced into real working environments without forcing teams to rebuild all existing practices around the system. It has already been proven in teams with more than 500 collaborators, while still remaining usable for groups of 20 people or even smaller project teams.
 
-The system can be fully deployed in a domestic technology stack and used together with localized software environments. It can also integrate with existing industry software already in use, balancing localization requirements with continuity of existing systems.
+The system can be fully deployed in a domestic technology stack and used together with localized software environments. It can also integrate with existing industry software already in use, balancing localization requirements with continuity of established toolchains.
 
-For organizations that need to handle PR / CR and similar engineering workflows, GOURAY provides a structured path from submission and assessment to execution, verification, closure, and audit.
+## What It Helps Control
 
-## What It Solves
+Many organizations do have processes for requirements, issues, and changes, but those processes are often scattered across spreadsheets, emails, offline approvals, and disconnected repositories. Over time, that leads to familiar problems: a requirement changes but related materials are not updated in sync, repository boundaries become unclear, a change record exists but is not truly tied to versions or deliveries, and when audit or review time comes, the evidence is fragmented.
 
-- Frequent requirement changes without a governed process
-- Unclear boundaries between development repositories and controlled repositories
-- Weak linkage between issues, changes, versions, and releases
-- Offline or fragmented PR / CR handling that is hard to audit
-- Poor visibility across multi-role engineering collaboration
+GOURAY is built to bring those activities back into a governed structure. It helps teams answer the practical questions that matter in configuration management: what can change, who is allowed to change it, why it changed, what it affects, and whether the result has actually entered a controlled state.
 
 ## Core Capabilities
 
-### 1. Workflow-Driven Engineering Control
+### Workflow-Driven Control
 
-- Drive requirements, development, review, change, and delivery through configurable workflows
-- Define states, approvals, routing rules, and role-based responsibilities
-- Replace informal coordination with a structured execution model
+GOURAY does not simply turn requirements and changes into online forms. It places them inside a unified process model, so requirement review, issue handling, change approval, and controlled release all run under clear workflow rules. That gives managers visibility, gives engineers clarity, and gives configuration and quality personnel defined checkpoints.
 
 ![Workflow Overview](./docs/images/screenshots/workflow-overview.png)
 
-### 2. Tiered Repository Governance
+### Tiered Repository Governance
 
-- Manage development repositories and controlled repositories under different control policies
-- Apply different permissions by role, stage, and object type
-- Move content from development state to controlled state through governed review and approval
+One common source of disorder is not the lack of repositories, but the lack of separation between development-state content and controlled-state content. GOURAY supports tiered governance for development repositories and controlled repositories, helping organizations separate iterative engineering work from formally controlled deliverables.
 
-### 3. Requirements and Change Control
+### Requirements and Change Control
 
-- Manage the full lifecycle of requirements from submission to review, change, and closure
-- Apply different control levels based on change type, impact, or risk
-- Connect requirement changes with project execution, repository state, and delivery flow
+In aviation and complex equipment development, change itself is not the problem; unmanaged change is. GOURAY supports the full lifecycle from submission and review to change execution and closure, with different control paths for different levels and types of changes.
 
-Only approved changes to controlled materials can be executed by authorized personnel, and the resulting modifications are fed back into the corresponding controlled workflow for full traceability.
+For controlled materials, changes must first pass through formal approval. Only after approval can authorized personnel carry out the corresponding modification, and the resulting action remains linked to the originating workflow so the full chain of responsibility and process history is preserved.
 
 ![Requirement Change Control](./docs/images/screenshots/requirement-change-control.png)
 
-Within the controlled repository, only content authorized through the approval workflow can be submitted, helping keep repository changes governed and auditable.
+The same logic applies to controlled repositories. Content is not changed simply because someone has access; it is changed only when the workflow explicitly permits it. This keeps the controlled repository governed, reviewable, and auditable.
 
 ![Controlled Repository Change Control](./docs/images/screenshots/repository-change-control.png)
 
-### 4. PR / CR Closed-Loop Handling
+### PR / CR Closed-Loop Handling
 
-- Manage common issue reports and change requests in one place
-- Support submission, analysis, approval, execution, verification, and closure
-- Keep status history and process records visible throughout the lifecycle
+Most engineering teams are familiar with PR / CR style workflows. The real question is whether those workflows actually close the loop. GOURAY supports the full path from submission, analysis, and approval to execution, verification, and closure, while preserving state changes, ownership, and process records along the way. That means a PR or CR is no longer just “handled” or “unhandled”; it remains tied to actual outcomes, versions, controlled materials, and delivery results.
 
 ![Create CR Example](./docs/images/screenshots/create-cr-example.png)
 
@@ -69,31 +58,17 @@ Within the controlled repository, only content authorized through the approval w
 
 ![CR Workflow Example](./docs/images/screenshots/cr-workflow.png)
 
-### 5. Traceability and Audit Readiness
+### Traceability and Audit Readiness
 
-- Link requirements, issues, changes, versions, and repository content
-- Preserve approval history, operation logs, status transitions, and key records
-- Support quality management, process audits, and compliance-oriented reporting
+Configuration management only becomes credible when requirements, issues, changes, versions, materials, and delivery states can be related back to one another in a stable way. GOURAY focuses on preserving approval records, operational history, status transitions, and trace links so teams can support quality reviews, audits, retrospectives, and controlled delivery with evidence rather than memory.
 
 > Screenshot placeholder: add a traceability map, audit record view, or reporting dashboard here.
 
-## Typical Use Cases
+## Adoption Characteristics
 
-- Teams that require disciplined engineering execution
-- Organizations that need clear control boundaries between development and controlled repositories
-- Projects with frequent requirement changes and formal change handling
-- Environments where traceability and auditability are important
-- Teams ranging from 20-person groups to organizations with more than 500 collaborators
-- Organizations that need both localization readiness and integration with existing industry software
+GOURAY is suitable for organizations that require disciplined engineering execution, clear repository boundaries, governed change handling, and traceable delivery records. It is practical for small project teams and has already been validated in collaborative environments with more than 500 participants.
 
-## Typical Flow
-
-1. Submit a requirement or issue
-2. Review and classify it
-3. Route it into a PR / CR / PCR or another governed workflow
-4. Execute development and verification
-5. Approve and move the result into a controlled repository or release stage
-6. Keep the full record for future traceability and audit
+For organizations pursuing localization, sovereign control, and coexistence with existing industry systems, GOURAY offers a pragmatic path: it can run in localized software environments while still preserving integration options with incumbent tools, instead of forcing a complete reset of the current working environment.
 
 ## Industry References
 
@@ -101,27 +76,6 @@ Within the controlled repository, only content authorized through the approval w
 - China Aviation Radio Electronics Research Institute (Institute 615)
 - Highlander Digital Technology Co., Ltd. (`Hollyland`/`Hua Li Chuang Tong`, pending your preferred English naming)
 
-## Value
-
-- Make engineering workflows more disciplined
-- Make changes more controllable
-- Make delivery status more transparent
-- Make issue handling more efficient
-- Make traceability and audit implementation easier
-- Enable wider adoption with a lighter operational and licensing burden than many heavyweight platforms
-- Support full localization deployment while preserving integration paths with existing industry tools
-
-## Suggested Visuals
-
-Recommended visuals to add later:
-
-- Product architecture diagram
-- Development-to-controlled repository flow diagram
-- End-to-end traceability map
-- Reporting and audit dashboard screenshots
-- More core UI screenshots
-
 ## Contact
-![GOURAY Logo](./docs/images/logo.png)
-
+![GOURUI Logo](./docs/images/logo.png)
 - Email: [dsy@qiya.tech](mailto:dsy@qiya.tech)

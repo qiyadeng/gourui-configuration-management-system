@@ -18,7 +18,7 @@
             --text-main: #1e293b;
             --text-muted: #64748b;
             --white: #ffffff;
-            --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+            --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -55,17 +55,17 @@
         .layer {
             border: 1.5px solid var(--border);
             border-radius: 4px;
-            padding: 10px;
+            padding: 12px 10px;
             background: var(--layer-bg);
             position: relative;
             display: flex;
-            flex-direction: row; /* Use row to place label and grid side-by-side */
+            flex-direction: row; 
             align-items: stretch;
             gap: 15px;
         }
 
         .layer-label {
-            width: 35px;
+            width: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -77,8 +77,9 @@
             border-right: 1px solid var(--border);
             padding-right: 15px;
             margin-right: 5px;
-            letter-spacing: 2px;
-            background: rgba(29, 78, 216, 0.03); /* Subtle tint */
+            letter-spacing: 1px;
+            background: rgba(29, 78, 216, 0.03); 
+            line-height: 1.2;
         }
 
         /* Box / Module Styles */
@@ -86,15 +87,16 @@
         .module {
             background: var(--white);
             border: 1px solid #94a3b8;
-            padding: 8px 12px;
+            padding: 8px 10px;
             text-align: center;
-            font-size: 14px;
+            font-size: 13px; /* Slightly smaller for English */
             font-weight: 600;
             color: var(--text-main);
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 48px;
+            line-height: 1.25;
             transition: all 0.2s;
             position: relative;
         }
@@ -115,20 +117,20 @@
         .module-main { border: 2px solid var(--primary); color: var(--primary); background: #f0f7ff; grid-column: span 2; }
 
         .l3-platform { background: var(--white); border-style: dashed; }
-        .platform-grid { grid-template-columns: repeat(7, 1fr); padding: 5px; }
-        .module-sm { font-size: 11px; min-height: 40px; background: #f8fafc; border-color: #cbd5e1; }
+        .platform-grid { grid-template-columns: repeat(7, 1fr); padding: 5px; gap: 8px; }
+        .module-sm { font-size: 12px; min-height: 44px; background: #f8fafc; border-color: #cbd5e1; padding: 4px; }
 
         .l4-storage { background: #fff; border-width: 2px; }
         .storage-group { display: flex; align-items: center; gap: 10px; justify-content: space-between; flex: 1; min-width: 0; }
         .repo { width: 110px; height: 60px; border: 2px solid var(--primary); font-weight: 800; background: #fff; }
         .flow-arrow { font-size: 20px; color: var(--secondary); font-weight: bold; }
-        .config-items { display: flex; gap: 10px; flex: 1; justify-content: flex-end; border-left: 1px solid #e2e8f0; padding-left: 15px; }
-        .config-item { border: 1px solid #64748b; font-size: 11px; height: 50px; flex: 1; max-width: 105px; background: #f1f5f9; }
+        .config-items { display: flex; gap: 8px; flex: 1; justify-content: flex-end; border-left: 1px solid #e2e8f0; padding-left: 15px; }
+        .config-item { border: 1px solid #64748b; font-size: 11px; height: 50px; flex: 1; max-width: 110px; background: #f1f5f9; padding: 4px; }
         .delivery { border-color: var(--success); color: var(--success); font-weight: bold; }
 
         .l5-infra { background: #f1f5f9; border-color: #e2e8f0; }
         .infra-grid { grid-template-columns: repeat(6, 1fr); }
-        .module-infra { border: none; background: #e2e8f0; font-size: 10px; color: #475569; min-height: 36px; line-height: 1.2; }
+        .module-infra { border: none; background: #e2e8f0; font-size: 11px; color: #475569; min-height: 38px; line-height: 1.2; padding: 6px; }
 
         /* Specific support belts - Traceability & Audit */
         .support-belt {
@@ -147,8 +149,9 @@
             font-size: 13px;
             font-weight: bold;
             color: var(--secondary);
-            letter-spacing: 2px;
+            letter-spacing: 1px;
             text-align: center;
+            line-height: 1.2;
             box-shadow: -2px 0 10px rgba(0,0,0,0.05);
             z-index: 10;
         }

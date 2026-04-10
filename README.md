@@ -1,81 +1,79 @@
-# GOURAY Configuration Management System
+[中文](./README.md) | [English](./README.en.md)
 
-Also presented in Chinese as `构瑞构型管理系统` or `构瑞配置管理系统`.
+# 构瑞构型管理系统
 
-A workflow-driven configuration and change management platform for aviation and complex engineering programs.
+构瑞配置管理系统，面向航空及复杂装备研发过程的构型与变更管理平台。
 
-## Overall Architecture
+![系统总览](./docs/images/screenshots/system-overview.png)
 
-![Overall Architecture](./docs/images/architecture_diagram_en.png)
+## 产品简介
 
-## Overview
+在航空研发管理场景中，真正困难的往往不是“有没有工具”，而是需求、问题、变更、基线、受控资料和交付状态能不能始终保持一致，能不能在多人协同、跨阶段流转和长期项目执行过程中持续受控。构瑞构型管理系统就是围绕这个核心问题来设计的。
 
-In aviation and complex engineering programs, the real challenge is rarely the absence of tools. The harder problem is keeping requirements, issues, changes, baselines, controlled materials, and delivery status consistent over time, across teams, and through long-running development cycles. GOURAY Configuration Management System is designed around that problem.
+系统以项目管理和流程管理为主线，将需求、问题、变更、开发活动、受控资料和库管理纳入统一机制中运行。它关注的不只是单个工单或单次审批，而是让技术状态有依据、过程有边界、变更有记录、结果可追溯。对于航空和复杂装备研发团队来说，这种能力直接关系到过程规范性、交付一致性以及后续的审计、复盘和构型状态纪实效率。
 
-It uses project management and process control as the backbone, bringing requirements, issues, change requests, development activities, controlled materials, and repository governance into one governed flow. The goal is not just to digitize forms, but to make technical status understandable, change actions bounded, responsibilities visible, and results traceable.
+和很多偏重型、部署复杂、许可成本高的大型平台相比，构瑞更强调轻量化落地。它不要求团队为了系统去重构全部工作方式，而是可以比较自然地嵌入现有研制和管理流程中，降低推广门槛。实践上，这套系统已经在 500 人以上团队中得到应用验证，同时对于十几人、二十人规模的项目团队，也同样可以较低成本地用起来。
 
-Compared with heavyweight enterprise platforms that are expensive to license and difficult to roll out broadly, GOURAY is designed to be lightweight and practical. It can be introduced into real working environments without forcing teams to rebuild all existing practices around the system. It has already been proven in teams with more than 500 collaborators, while still remaining usable for groups of 20 people or even smaller project teams.
+在技术环境上，系统可以完全运行在国产化应用环境之上，支持与国产化软件体系配套使用；在已有工具基础较深的单位，也可以与既有行业软件进行对接，兼顾自主可控要求与存量系统延续。
 
-The system can be fully deployed in a domestic technology stack and used together with localized software environments. It can also integrate with existing industry software already in use, balancing localization requirements with continuity of established toolchains.
+## 它解决的不是单点问题，而是研发过程中的“失控问题”
 
-## What It Helps Control
+在很多单位里，需求、问题、变更、版本和发布并不是没有流程，而是这些流程经常散落在不同表单、邮件、线下审批和本地资料中。时间一长，就会出现几个典型问题：需求变了，但关联资料没有同步更新；受控库和开发库边界不清，提交动作缺少约束；问题和变更形成了记录，但没有和后续版本、资料、交付状态真正关联起来；等到要追溯、要审计、要复盘时，才发现关键信息已经分散在不同环节。
 
-Many organizations do have processes for requirements, issues, and changes, but those processes are often scattered across spreadsheets, emails, offline approvals, and disconnected repositories. Over time, that leads to familiar problems: a requirement changes but related materials are not updated in sync, repository boundaries become unclear, a change record exists but is not truly tied to versions or deliveries, and when audit or review time comes, the evidence is fragmented.
+构瑞构型管理系统的价值，就在于把这些原本容易分散、容易依赖人工记忆的活动，重新放回到一套清晰、可执行、可留痕的流程中，让团队知道什么能改、谁能改、改了什么、为什么改、影响到了哪些对象，以及最后是否真正进入了受控状态。
 
-GOURAY is built to bring those activities back into a governed structure. It helps teams answer the practical questions that matter in configuration management: what can change, who is allowed to change it, why it changed, what it affects, and whether the result has actually entered a controlled state.
+## 面向航空研发场景的核心能力
 
-## Core Capabilities
+### 流程驱动，而不是表单堆叠
 
-### Workflow-Driven Control
+构瑞不是简单把需求、问题、变更做成几张在线单据，而是把它们放在统一流程下管理。需求如何进入评审，问题如何触发处理，变更如何完成审批，资料如何进入受控状态，都可以在同一套流程规则下运行。对管理者来说，这意味着过程是可视的；对执行人员来说，这意味着动作是明确的；对质量和构型管理人员来说，这意味着关键节点是可检查的。
 
-GOURAY does not simply turn requirements and changes into online forms. It places them inside a unified process model, so requirement review, issue handling, change approval, and controlled release all run under clear workflow rules. That gives managers visibility, gives engineers clarity, and gives configuration and quality personnel defined checkpoints.
+![流程驱动管理总览](./docs/images/screenshots/workflow-overview.png)
 
-![Workflow Overview](./docs/images/screenshots/workflow-overview.png)
+### 分级库管理，让“开发态”和“受控态”真正分开
 
-### Tiered Repository Governance
+很多团队的问题不是没有库，而是不同状态下的资料和成果混在一起。构瑞支持对开发库、受控库等不同对象实施分级控制，把“可以自由迭代的开发态”和“必须审批后才能变更的受控态”区分开来。这样做的意义，不只是权限更清楚，而是让技术状态在不同阶段各归其位，避免本该受控的内容被随意覆盖，也避免还在开发过程中的内容过早进入正式交付体系。
 
-One common source of disorder is not the lack of repositories, but the lack of separation between development-state content and controlled-state content. GOURAY supports tiered governance for development repositories and controlled repositories, helping organizations separate iterative engineering work from formally controlled deliverables.
+### 需求与变更控制，不只记录申请，更强调闭环
 
-### Requirements and Change Control
+在航空和复杂装备研发中，需求变更本身并不可怕，可怕的是变更进入了过程，却没有进入控制。构瑞支持需求从提出、评审、变更到关闭的全过程管理，也支持根据不同等级、不同类型的事项采用不同的控制方式，使重要变更真正经过评估、审批、实施和确认，而不是停留在“有人提过、有人看过”的层面。系统在设计上强调一个很实际的原则：只有经过批准的更改，才能进入受控资料和受控库。
 
-In aviation and complex equipment development, change itself is not the problem; unmanaged change is. GOURAY supports the full lifecycle from submission and review to change execution and closure, with different control paths for different levels and types of changes.
+对受控资料的修改，必须先经过正式的变更批准。只有在变更被批准之后，相应角色的人员才可以执行对应的修改操作；而且这些修改不会脱离流程独立发生，而是会回到对应的变更流程中，形成完整的过程留痕和责任链条。
 
-For controlled materials, changes must first pass through formal approval. Only after approval can authorized personnel carry out the corresponding modification, and the resulting action remains linked to the originating workflow so the full chain of responsibility and process history is preserved.
+![需求变更控制](./docs/images/screenshots/requirement-change-control.png)
 
-![Requirement Change Control](./docs/images/screenshots/requirement-change-control.png)
+同样地，在受控库管理中，也不是“有权限就可以直接提交”。只有通过审批流程明确允许更改的内容，才可以进入对应的提交与更新动作。这样做的目的，是确保受控库中的资料始终保持受控状态，使库中的每一次变化都能找到来源、依据和审批记录。
 
-The same logic applies to controlled repositories. Content is not changed simply because someone has access; it is changed only when the workflow explicitly permits it. This keeps the controlled repository governed, reviewable, and auditable.
+![受控库提交控制](./docs/images/screenshots/repository-change-control.png)
 
-![Controlled Repository Change Control](./docs/images/screenshots/repository-change-control.png)
+### PR / CR 管理，要能看见过程，更要能看见结果
 
-### PR / CR Closed-Loop Handling
+对于很多研发团队来说，PR、CR 之类的问题和变更流程并不陌生，难点在于这些流程是否真正形成闭环。构瑞支持从提出、分析、审批、执行、验证到关闭的完整处理过程，并把状态变化、责任分工和过程记录持续保留下来。这样一来，PR / CR 不再只是“处理过了没有”，而是可以进一步回答“为什么处理”“谁批准的”“最终落在哪个版本、哪份资料、哪个受控结果上”。
 
-Most engineering teams are familiar with PR / CR style workflows. The real question is whether those workflows actually close the loop. GOURAY supports the full path from submission, analysis, and approval to execution, verification, and closure, while preserving state changes, ownership, and process records along the way. That means a PR or CR is no longer just “handled” or “unhandled”; it remains tied to actual outcomes, versions, controlled materials, and delivery results.
+![创建 CR 示例](./docs/images/screenshots/create-cr-example.png)
 
-![Create CR Example](./docs/images/screenshots/create-cr-example.png)
+![PR 流程示例](./docs/images/screenshots/pr-workflow.png)
 
-![PR Workflow Example](./docs/images/screenshots/pr-workflow.png)
+![CR 流程示例](./docs/images/screenshots/cr-workflow.png)
 
-![CR Workflow Example](./docs/images/screenshots/cr-workflow.png)
+### 追溯与审计能力，是构型管理真正落地的基础
 
-### Traceability and Audit Readiness
+构型管理最终能不能站得住，不取决于页面上有多少功能按钮，而取决于需求、问题、变更、版本、资料和交付状态之间能否建立稳定关联。构瑞在这方面的重点，是把关键操作、审批流转、状态变化和历史记录保留下来，让团队在后续做质量管理、构型复核、过程审计或项目复盘时，能够追得回去、查得到依据、看得清演变过程。
 
-Configuration management only becomes credible when requirements, issues, changes, versions, materials, and delivery states can be related back to one another in a stable way. GOURAY focuses on preserving approval records, operational history, status transitions, and trace links so teams can support quality reviews, audits, retrospectives, and controlled delivery with evidence rather than memory.
+> 截图占位：建议后续在这里补充追溯关系图、审计记录界面或统计报表截图。
 
-> Screenshot placeholder: add a traceability map, audit record view, or reporting dashboard here.
+## 适用单位与落地特点
 
-## Adoption Characteristics
+构瑞适用于对研发过程规范性要求较高的项目和组织，尤其适合需要管理需求变更、受控资料、受控库边界、问题闭环和版本交付过程的团队。它既可以服务于十几人到几十人的项目组，也已经在 500 人以上协同团队中得到应用验证。
 
-GOURAY is suitable for organizations that require disciplined engineering execution, clear repository boundaries, governed change handling, and traceable delivery records. It is practical for small project teams and has already been validated in collaborative environments with more than 500 participants.
+对于正在推进国产化替代、自主可控和既有系统整合的单位，构瑞的一个现实优势在于，它既可以运行在国产化应用环境中，也保留了与现有行业软件协同对接的能力。因此，它不是一套只能“另起炉灶”的系统，而是一套可以逐步进入现有工作现场、逐步接入现有流程体系的管理平台。
 
-For organizations pursuing localization, sovereign control, and coexistence with existing industry systems, GOURAY offers a pragmatic path: it can run in localized software environments while still preserving integration options with incumbent tools, instead of forcing a complete reset of the current working environment.
+## 行业案例
 
-## Industry References
+- 中国航空工业集团公司洛阳电光设备研究所（613 所）
+- 中国航空无线电电子研究所（615 所）
+- 华力创通
 
-- Luoyang Electro-Optical Equipment Research Institute, AVIC (Institute 613)
-- China Aviation Radio Electronics Research Institute (Institute 615)
-- Highlander Digital Technology Co., Ltd. (`Hollyland`/`Hua Li Chuang Tong`, pending your preferred English naming)
+## 联系方式
 
-## Contact
-![GOURUI Logo](./docs/images/logo.png)
 - Email: [dsy@qiya.tech](mailto:dsy@qiya.tech)

@@ -14,6 +14,10 @@ GOURAY Configuration Management System uses project and process management as th
 
 The platform supports tiered control over different repository types such as development repositories and controlled repositories, helping teams enforce clear rules for access, review, approval, and release.
 
+Compared with heavyweight enterprise platforms that are expensive to license and difficult to roll out broadly, GOURAY is designed to be lightweight and practical, so teams can adopt it in real working environments with lower rollout friction.
+
+The system can be fully deployed in a domestic technology stack and used together with localized software environments. It can also integrate with existing industry software already in use, balancing localization requirements with continuity of existing systems.
+
 For organizations that need to handle PR / CR / PCR and similar engineering workflows, GOURAY provides a structured path from submission and assessment to execution, verification, closure, and audit.
 
 ## What It Solves
@@ -68,6 +72,8 @@ For organizations that need to handle PR / CR / PCR and similar engineering work
 - Organizations that need clear control boundaries between development and controlled repositories
 - Projects with frequent requirement changes and formal change handling
 - Environments where traceability and auditability are important
+- Teams ranging from 20-person groups to organizations with more than 500 collaborators
+- Organizations that need both localization readiness and integration with existing industry software
 
 ## Typical Flow
 
@@ -80,8 +86,8 @@ For organizations that need to handle PR / CR / PCR and similar engineering work
 
 ## Industry References
 
-- Luoyang Institute of Electro-Optical Equipment, AVIC (Institute 613)
-- China National Radio and Electronics Research Institute (Institute 615)
+- Luoyang Electro-Optical Equipment Research Institute, AVIC (Institute 613)
+- China Aviation Radio Electronics Research Institute (Institute 615)
 - Highlander Digital Technology Co., Ltd. (`Hollyland`/`Hua Li Chuang Tong`, pending your preferred English naming)
 
 ## Value
@@ -91,6 +97,8 @@ For organizations that need to handle PR / CR / PCR and similar engineering work
 - Make delivery status more transparent
 - Make issue handling more efficient
 - Make traceability and audit implementation easier
+- Enable wider adoption with a lighter operational and licensing burden than many heavyweight platforms
+- Support full localization deployment while preserving integration paths with existing industry tools
 
 ## Suggested Visuals
 

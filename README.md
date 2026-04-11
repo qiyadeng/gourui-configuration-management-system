@@ -77,3 +77,4 @@
 ## 联系方式
 
 - Email: [dsy@qiya.tech](mailto:dsy@qiya.tech)
+- 微信: `qiyadeng-com`

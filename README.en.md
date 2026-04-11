@@ -81,3 +81,4 @@ For organizations pursuing localization, sovereign control, and coexistence with
 ## Contact
 
 - Email: [dsy@qiya.tech](mailto:dsy@qiya.tech)
+- WeChat: `qiyadeng-com`
